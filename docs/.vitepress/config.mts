@@ -2,21 +2,21 @@ import { defineConfig } from 'vitepress'
 
 const SITE = 'https://ai-playbook-nfg.pages.dev'
 
-// 章节短名（与首页进度条保持一致）
+// 侧边栏标题：与线上原版一致，用「第 N 章 标题」完整格式
 const chapters = [
-  ['ch00', '学习地图'],
-  ['ch01', 'AI 原理'],
-  ['ch02', '发展史'],
-  ['ch03', '产品全景'],
-  ['ch04', '上手使用'],
-  ['ch05', 'API 成本'],
-  ['ch06', '本地部署'],
-  ['ch07', '智能体'],
-  ['ch08', '逆向安全'],
-  ['ch09', '变现'],
-  ['ch10', '工程进阶'],
-  ['ch11', '硬核进阶'],
-  ['ch12', '附录']
+  ['ch00', '第 0 章 学习地图'],
+  ['ch01', '第 1 章 AI 到底是什么'],
+  ['ch02', '第 2 章 AI 发展史'],
+  ['ch03', '第 3 章 产品全景图'],
+  ['ch04', '第 4 章 上手使用'],
+  ['ch05', '第 5 章 API 与成本'],
+  ['ch06', '第 6 章 本地部署'],
+  ['ch07', '第 7 章 智能体与自动化'],
+  ['ch08', '第 8 章 逆向与安全'],
+  ['ch09', '第 9 章 变现与商业'],
+  ['ch10', '第 10 章 工程进阶'],
+  ['ch11', '第 11 章 硬核进阶'],
+  ['ch12', '第 12 章 附录']
 ]
 
 export default defineConfig({
@@ -59,19 +59,11 @@ export default defineConfig({
       { text: '更新日志', link: '/changelog' }
     ],
 
-    sidebar: [
-      {
-        text: '正文',
-        items: chapters.map(([id, name]) => ({
-          text: name,
-          link: `/${id}`
-        }))
-      },
-      {
-        text: '其他',
-        items: [{ text: '更新日志', link: '/changelog' }]
-      }
-    ],
+    // 与原版一致：侧边栏只有 13 章，不带分组标题，也不含更新日志
+    sidebar: chapters.map(([id, name]) => ({
+      text: name,
+      link: `/${id}`
+    })),
 
     search: {
       provider: 'local',
