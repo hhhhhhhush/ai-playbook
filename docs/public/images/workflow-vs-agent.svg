@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="300" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">工作流 vs 智能体：固定路线与自由发挥</text>
+  <g font-size="13" fill="#0f172a">
+    <text x="70" y="80" font-weight="700">工作流（按剧本走）</text>
+    <rect x="70" y="95" width="120" height="44" rx="8" fill="#e0edff" stroke="#3b6ef5"/><text x="130" y="122" text-anchor="middle">抓取</text>
+    <rect x="210" y="95" width="120" height="44" rx="8" fill="#e0edff" stroke="#3b6ef5"/><text x="270" y="122" text-anchor="middle">总结</text>
+    <rect x="350" y="95" width="120" height="44" rx="8" fill="#e0edff" stroke="#3b6ef5"/><text x="410" y="122" text-anchor="middle">排版</text>
+    <rect x="490" y="95" width="120" height="44" rx="8" fill="#e0edff" stroke="#3b6ef5"/><text x="550" y="122" text-anchor="middle">发送</text>
+    <text x="70" y="175" fill="#475569" font-size="12.5">每步固定 · 稳定可预测 · 便宜 · 出错好排查</text>
+
+    <text x="70" y="225" font-weight="700">智能体（自己规划）</text>
+    <circle cx="140" cy="258" r="22" fill="#fdf1e3" stroke="#f59e0b"/>
+    <circle cx="240" cy="258" r="22" fill="#fdf1e3" stroke="#f59e0b"/>
+    <circle cx="340" cy="258" r="22" fill="#fdf1e3" stroke="#f59e0b"/>
+    <circle cx="440" cy="258" r="22" fill="#fdf1e3" stroke="#f59e0b"/>
+    <text x="140" y="263" text-anchor="middle" font-size="12">想</text>
+    <text x="240" y="263" text-anchor="middle" font-size="12">做</text>
+    <text x="340" y="263" text-anchor="middle" font-size="12">看</text>
+    <text x="440" y="263" text-anchor="middle" font-size="12">改</text>
+    <text x="500" y="250" fill="#475569" font-size="12.5">灵活 · 能应变 · 贵 · 可能跑偏</text>
+  </g>
+  <rect x="620" y="90" width="230" height="150" rx="12" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="640" y="120" font-size="13" fill="#0f172a" font-weight="700">选择原则</text>
+  <text x="640" y="148" font-size="12.5" fill="#334155">流程固定 → 工作流</text>
+  <text x="640" y="172" font-size="12.5" fill="#334155">变数大 → 智能体</text>
+  <text x="640" y="196" font-size="12.5" fill="#334155">能用工作流解决的</text>
+  <text x="640" y="218" font-size="12.5" fill="#334155">就别用智能体</text>
+</svg>

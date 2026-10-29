@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="300" rx="16" fill="#f8fafc"/>
+  <text x="450" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">AI 眼里的文字：Token 切分</text>
+  <text x="60" y="90" font-size="15" fill="#334155">原句：</text>
+  <text x="120" y="90" font-size="18" fill="#0f172a">我明天去北京出差</text>
+  <g font-size="16" text-anchor="middle">
+    <rect x="120" y="120" width="64" height="44" rx="8" fill="#e0edff" stroke="#3b6ef5"/><text x="152" y="148">我</text>
+    <rect x="192" y="120" width="64" height="44" rx="8" fill="#e0edff" stroke="#3b6ef5"/><text x="224" y="148">明天</text>
+    <rect x="264" y="120" width="64" height="44" rx="8" fill="#e6f7f1" stroke="#12b981"/><text x="296" y="148">去</text>
+    <rect x="336" y="120" width="64" height="44" rx="8" fill="#e6f7f1" stroke="#12b981"/><text x="368" y="148">北京</text>
+    <rect x="408" y="120" width="64" height="44" rx="8" fill="#fdf1e3" stroke="#f59e0b"/><text x="440" y="148">出差</text>
+  </g>
+  <text x="120" y="200" font-size="14" fill="#475569">→ 5 个 token（不同模型切法不同，一汉字约 1-2 token）</text>
+  <rect x="120" y="222" width="660" height="46" rx="10" fill="#eef2f7"/>
+  <text x="140" y="250" font-size="14" fill="#334155">计费 = 输入 token + 输出 token；上下文窗口 = 一次能装下的 token 上限</text>
+</svg>

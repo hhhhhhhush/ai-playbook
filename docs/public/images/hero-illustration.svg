@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420" role="img" aria-label="AI 通关手册插图">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b6ef5"/>
+      <stop offset="100%" stop-color="#22c1c3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3b6ef5" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#3b6ef5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b6ef5" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#22c1c3" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="210" cy="200" r="190" fill="url(#glow)"/>
+
+  <!-- 同心轨道 -->
+  <circle cx="210" cy="200" r="150" fill="none" stroke="url(#g2)" stroke-width="1.2" stroke-dasharray="3 7"/>
+  <circle cx="210" cy="200" r="112" fill="none" stroke="url(#g2)" stroke-width="1.2"/>
+  <circle cx="210" cy="200" r="74"  fill="none" stroke="url(#g2)" stroke-width="1.2" stroke-dasharray="2 6"/>
+
+  <!-- 节点 -->
+  <circle cx="210" cy="50"  r="5"   fill="#3b6ef5"/>
+  <circle cx="322" cy="264" r="4.5" fill="#22c1c3"/>
+  <circle cx="98"  cy="264" r="4"   fill="#3b6ef5" opacity=".85"/>
+  <circle cx="210" cy="312" r="3.5" fill="#22c1c3" opacity=".8"/>
+
+  <!-- 中心：圆角方块 + 对勾 -->
+  <rect x="150" y="140" width="120" height="120" rx="30" fill="url(#g1)"/>
+  <path d="M181 202 L203 224 L241 180"
+        fill="none" stroke="#fff" stroke-width="13"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 环绕短线 -->
+  <g stroke="#3b6ef5" stroke-opacity=".35" stroke-width="2" stroke-linecap="round">
+    <line x1="210" y1="26" x2="210" y2="40"/>
+    <line x1="210" y1="360" x2="210" y2="374"/>
+    <line x1="36"  y1="200" x2="50" y2="200"/>
+    <line x1="370" y1="200" x2="384" y2="200"/>
+  </g>
+</svg>

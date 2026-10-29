@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="360" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">AI 发展主线：每次突破都来自换思路</text>
+  <line x1="70" y1="180" x2="840" y2="180" stroke="#cbd5e1" stroke-width="3"/>
+  <g font-size="13" text-anchor="middle">
+    <circle cx="130" cy="180" r="9" fill="#3b6ef5"/>
+    <text x="130" y="140" font-weight="700" fill="#0f172a">符号主义</text>
+    <text x="130" y="160" font-size="12" fill="#64748b">人写规则</text>
+    <text x="130" y="210" font-size="12" fill="#ef4444">规则写不完</text>
+
+    <circle cx="300" cy="180" r="9" fill="#12b981"/>
+    <text x="300" y="140" font-weight="700" fill="#0f172a">机器学习</text>
+    <text x="300" y="160" font-size="12" fill="#64748b">人设计特征</text>
+    <text x="300" y="210" font-size="12" fill="#ef4444">特征设计不过来</text>
+
+    <circle cx="470" cy="180" r="9" fill="#f59e0b"/>
+    <text x="470" y="140" font-weight="700" fill="#0f172a">深度学习</text>
+    <text x="470" y="160" font-size="12" fill="#64748b">机器学特征</text>
+    <text x="470" y="210" font-size="12" fill="#ef4444">算力/数据要求高</text>
+
+    <circle cx="640" cy="180" r="9" fill="#8b5cf6"/>
+    <text x="640" y="140" font-weight="700" fill="#0f172a">Transformer</text>
+    <text x="640" y="160" font-size="12" fill="#64748b">2017 · 分水岭</text>
+    <text x="640" y="210" font-size="12" fill="#16a34a">并行 + 可扩展</text>
+
+    <circle cx="800" cy="180" r="9" fill="#0f172a"/>
+    <text x="800" y="140" font-weight="700" fill="#0f172a">大模型 / Agent</text>
+    <text x="800" y="160" font-size="12" fill="#64748b">会聊天 → 会干活</text>
+    <text x="800" y="210" font-size="12" fill="#16a34a">智能体时代</text>
+  </g>
+  <text x="450" y="300" text-anchor="middle" font-size="13" fill="#475569">寒冬不代表技术死了，代表旧路线走到头了</text>
+</svg>

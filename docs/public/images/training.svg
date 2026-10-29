@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="330" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">训练三阶段：从"背书机器"到"会聊天的助手"</text>
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="50" y="80" width="240" height="130" rx="12" fill="#e0edff" stroke="#3b6ef5"/>
+    <text x="170" y="108" font-weight="700">① 预训练</text>
+    <text x="170" y="134" font-size="12" fill="#475569">读海量文本，猜下一个词</text>
+    <text x="170" y="156" font-size="12" fill="#475569">几万亿 token</text>
+    <text x="170" y="186" fill="#2563eb" font-weight="700">知识渊博，不会聊天</text>
+
+    <rect x="330" y="80" width="240" height="130" rx="12" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="450" y="108" font-weight="700">② 监督微调</text>
+    <text x="450" y="134" font-size="12" fill="#475569">几万条"问-答"样本</text>
+    <text x="450" y="156" font-size="12" fill="#475569">教它对话格式</text>
+    <text x="450" y="186" fill="#059669" font-weight="700">会聊天，可能说错话</text>
+
+    <rect x="610" y="80" width="240" height="130" rx="12" fill="#fdf1e3" stroke="#f59e0b"/>
+    <text x="730" y="108" font-weight="700">③ 对齐（RLHF）</text>
+    <text x="730" y="134" font-size="12" fill="#475569">人类打分排序</text>
+    <text x="730" y="156" font-size="12" fill="#475569">学会"人喜欢什么"</text>
+    <text x="730" y="186" fill="#d97706" font-weight="700">得体，会拒绝</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#t)">
+    <path d="M290 145 L322 145"/><path d="M570 145 L602 145"/>
+  </g>
+  <text x="450" y="266" text-anchor="middle" font-size="13" fill="#334155">预训练最贵（千万美元级），微调和对齐便宜得多</text>
+  <text x="450" y="292" text-anchor="middle" font-size="13" fill="#334155">所以"越狱提示词"能生效——它在绕第三阶段学的规矩</text>
+  <defs><marker id="t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#94a3b8"/></marker></defs>
+</svg>

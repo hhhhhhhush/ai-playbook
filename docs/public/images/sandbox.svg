@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="320" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">沙箱的三层隔离：从"限目录"到"整机隔离"</text>
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="60" y="80" width="240" height="150" rx="12" fill="#e0edff" stroke="#3b6ef5"/>
+    <text x="180" y="108" font-weight="700">① 目录隔离</text>
+    <text x="180" y="134" font-size="12" fill="#475569">只能读写指定文件夹</text>
+    <text x="180" y="156" font-size="12" fill="#475569">实现最简单</text>
+    <text x="180" y="186" font-size="12" fill="#2563eb">适合：本地小工具</text>
+    <text x="180" y="210" font-size="11.5" fill="#64748b">防不住系统命令</text>
+
+    <rect x="330" y="80" width="240" height="150" rx="12" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="450" y="108" font-weight="700">② 容器隔离</text>
+    <text x="450" y="134" font-size="12" fill="#475569">Docker：独立文件系统</text>
+    <text x="450" y="156" font-size="12" fill="#475569">可禁网、限内存 CPU</text>
+    <text x="450" y="186" font-size="12" fill="#059669">推荐：生产环境首选</text>
+    <text x="450" y="210" font-size="11.5" fill="#64748b">共用内核，逃逸风险低</text>
+
+    <rect x="600" y="80" width="240" height="150" rx="12" fill="#f2e9ff" stroke="#8b5cf6"/>
+    <text x="720" y="108" font-weight="700">③ 虚拟机隔离</text>
+    <text x="720" y="134" font-size="12" fill="#475569">整机隔离，最强</text>
+    <text x="720" y="156" font-size="12" fill="#475569">跑不可信样本</text>
+    <text x="720" y="186" font-size="12" fill="#7c3aed">适合：恶意样本分析</text>
+    <text x="720" y="210" font-size="11.5" fill="#64748b">重，启动慢</text>
+  </g>
+  <text x="450" y="276" text-anchor="middle" font-size="13" fill="#334155">原则：让 AI 干活之前，先想好"它干坏了，损失有多大"</text>
+</svg>

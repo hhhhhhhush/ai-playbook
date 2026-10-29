@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="860" height="320" rx="16" fill="#f8fafc"/>
+  <text x="430" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">逆向的三层产物：从机器码到伪代码</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="60" y="70" width="220" height="70" rx="10" fill="#eef2f7" stroke="#94a3b8"/>
+    <text x="170" y="98" font-weight="700" fill="#0f172a">机器码</text>
+    <text x="170" y="120" font-size="11" fill="#475569">55 48 89 e5 89 7d fc…</text>
+
+    <rect x="320" y="70" width="220" height="70" rx="10" fill="#e0edff" stroke="#3b6ef5"/>
+    <text x="430" y="98" font-weight="700" fill="#0f172a">汇编</text>
+    <text x="430" y="120" font-size="11" fill="#475569">push rbp / mov rbp,rsp</text>
+
+    <rect x="580" y="70" width="220" height="70" rx="10" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="690" y="98" font-weight="700" fill="#0f172a">伪代码</text>
+    <text x="690" y="120" font-size="11" fill="#475569">int add(int a,int b)</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#v)">
+    <path d="M280 105 L312 105"/><path d="M540 105 L572 105"/>
+  </g>
+  <text x="296" y="160" text-anchor="middle" font-size="11" fill="#64748b">反汇编</text>
+  <text x="556" y="160" text-anchor="middle" font-size="11" fill="#64748b">反编译</text>
+  <rect x="60" y="190" width="740" height="96" rx="10" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="90" y="220" font-size="13" fill="#0f172a" font-weight="700">关键认知</text>
+  <text x="90" y="246" font-size="13" fill="#334155">伪代码只是"逻辑还原"，变量名、注释、宏定义全都丢失；能读逻辑，不等于能拿回源码。</text>
+  <text x="90" y="270" font-size="13" fill="#334155">所以逆向的核心能力是"读懂行为"，不是"恢复原文"。</text>
+  <defs><marker id="v" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#94a3b8"/></marker></defs>
+</svg>

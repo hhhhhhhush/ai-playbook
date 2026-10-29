@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="320" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">同一个任务，模型不同，成本差 60 倍</text>
+  <g font-size="13">
+    <text x="80" y="100" fill="#334155">旗舰模型</text>
+    <rect x="200" y="84" width="600" height="24" rx="6" fill="#ef4444"/>
+    <text x="812" y="101" fill="#0f172a" font-weight="700">≈10.5 元</text>
+
+    <text x="80" y="160" fill="#334155">中端模型</text>
+    <rect x="200" y="144" width="97" height="24" rx="6" fill="#f59e0b"/>
+    <text x="309" y="161" fill="#0f172a" font-weight="700">≈1.7 元</text>
+
+    <text x="80" y="220" fill="#334155">小模型</text>
+    <rect x="200" y="204" width="10" height="24" rx="4" fill="#12b981"/>
+    <text x="222" y="221" fill="#0f172a" font-weight="700">≈0.17 元</text>
+  </g>
+  <rect x="80" y="258" width="740" height="40" rx="8" fill="#eef2f7"/>
+  <text x="100" y="284" font-size="13" fill="#334155">500 条标题改写，约 18.5 万 token —— 选错模型，钱就是这么烧掉的</text>
+</svg>

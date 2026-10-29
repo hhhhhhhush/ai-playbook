@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="300" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">接第一单：五步闭环</text>
+  <g font-size="12.5" text-anchor="middle" fill="#0f172a">
+    <rect x="40" y="90" width="140" height="70" rx="10" fill="#e0edff" stroke="#3b6ef5"/>
+    <text x="110" y="118" font-weight="700">① 明确需求</text><text x="110" y="140" fill="#475569">写下来，客户确认</text>
+
+    <rect x="210" y="90" width="140" height="70" rx="10" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="280" y="118" font-weight="700">② 评估可行性</text><text x="280" y="140" fill="#475569">能不能做、要多久</text>
+
+    <rect x="380" y="90" width="140" height="70" rx="10" fill="#fdf1e3" stroke="#f59e0b"/>
+    <text x="450" y="118" font-weight="700">③ 报价 + 收定金</text><text x="450" y="140" fill="#475569">30%-50% 先收</text>
+
+    <rect x="550" y="90" width="140" height="70" rx="10" fill="#f2e9ff" stroke="#8b5cf6"/>
+    <text x="620" y="118" font-weight="700">④ 分阶段交付</text><text x="620" y="140" fill="#475569">每段给客户看</text>
+
+    <rect x="720" y="90" width="140" height="70" rx="10" fill="#0f172a"/>
+    <text x="790" y="118" font-weight="700" fill="#ffffff">⑤ 验收 + 尾款</text><text x="790" y="140" fill="#cbd5e1">要评价、要复购</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#d)">
+    <path d="M180 125 L202 125"/><path d="M350 125 L372 125"/><path d="M520 125 L542 125"/><path d="M690 125 L712 125"/>
+  </g>
+  <text x="450" y="220" text-anchor="middle" font-size="13" fill="#334155">三条自保原则：需求写清楚 · 定金必收 · 范围外另收费</text>
+  <defs><marker id="d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#94a3b8"/></marker></defs>
+</svg>

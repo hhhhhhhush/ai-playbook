@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="300" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">温度：同一个问题的两种"人格"</text>
+  <g font-size="13" fill="#0f172a">
+    <rect x="60" y="75" width="370" height="150" rx="12" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="245" y="103" text-anchor="middle" font-weight="700">温度 = 0（保守）</text>
+    <text x="85" y="132" font-size="12.5" fill="#334155">· 只挑概率最高的词</text>
+    <text x="85" y="156" font-size="12.5" fill="#334155">· 每次回答几乎一样</text>
+    <text x="85" y="180" font-size="12.5" fill="#334155">· 适合：代码、数学、事实</text>
+    <text x="85" y="204" font-size="12.5" fill="#059669" font-weight="700">稳，但可能死板</text>
+
+    <rect x="470" y="75" width="370" height="150" rx="12" fill="#fdf1e3" stroke="#f59e0b"/>
+    <text x="655" y="103" text-anchor="middle" font-weight="700">温度 = 1.0（发散）</text>
+    <text x="495" y="132" font-size="12.5" fill="#334155">· 低概率词也有机会</text>
+    <text x="495" y="156" font-size="12.5" fill="#334155">· 每次回答都不一样</text>
+    <text x="495" y="180" font-size="12.5" fill="#334155">· 适合：起名、创意、头脑风暴</text>
+    <text x="495" y="204" font-size="12.5" fill="#d97706" font-weight="700">活，但可能离谱</text>
+  </g>
+  <text x="450" y="262" text-anchor="middle" font-size="13" fill="#334155">网页版通常不给你调；用 API 才能精细控制</text>
+</svg>

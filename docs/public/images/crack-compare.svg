@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="320" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">三种验证模式，决定能不能破</text>
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="50" y="75" width="250" height="150" rx="12" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="175" y="105" font-weight="700">本地硬编码</text>
+    <text x="175" y="132" fill="#475569" font-size="12">密钥写在程序里</text>
+    <text x="175" y="155" fill="#475569" font-size="12">搜字符串就能找到</text>
+    <text x="175" y="185" fill="#16a34a" font-weight="700">一碰就碎</text>
+    <text x="175" y="207" fill="#475569" font-size="11.5">直接输入即可通过</text>
+
+    <rect x="325" y="75" width="250" height="150" rx="12" fill="#fdf1e3" stroke="#f59e0b"/>
+    <text x="450" y="105" font-weight="700">本地算法验证</text>
+    <text x="450" y="132" fill="#475569" font-size="12">代码里有算法和盐值</text>
+    <text x="450" y="155" fill="#475569" font-size="12">可逆推出注册机</text>
+    <text x="450" y="185" fill="#d97706" font-weight="700">能破，要花功夫</text>
+    <text x="450" y="207" fill="#475569" font-size="11.5">复现算法生成卡密</text>
+
+    <rect x="600" y="75" width="250" height="150" rx="12" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="725" y="105" font-weight="700">服务器验证</text>
+    <text x="725" y="132" fill="#475569" font-size="12">验证逻辑在服务器</text>
+    <text x="725" y="155" fill="#475569" font-size="12">本地改不了账本</text>
+    <text x="725" y="185" fill="#dc2626" font-weight="700">本地破不了</text>
+    <text x="725" y="207" fill="#475569" font-size="11.5">只能攻击服务器</text>
+  </g>
+  <rect x="50" y="250" width="800" height="44" rx="10" fill="#eef2f7"/>
+  <text x="70" y="277" font-size="13" fill="#334155">所以"破解卡密白嫖 token"这条路径，技术上就是断的——token 计费在服务器端</text>
+</svg>

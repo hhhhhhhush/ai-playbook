@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>AI 通关手册</title>
+<link>https://ai-playbook-nfg.pages.dev/</link>
+<description>从 0 到 1 学透 AI：原理讲透、工具会用、动手能做、边界清楚</description>
+<language>zh-CN</language>
+<lastBuildDate>Wed, 28 Oct 2026 08:00:00 +0000</lastBuildDate>
+<atom:link href="https://ai-playbook-nfg.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>第 0 章　学习地图</title>
+<link>https://ai-playbook-nfg.pages.dev/ch00.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch00.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>老周今年 29 岁，做过电商运营，大学里敲过几行代码，毕业后全还给老师了。</description>
+</item>
+<item>
+<title>第 1 章　AI 到底是什么</title>
+<link>https://ai-playbook-nfg.pages.dev/ch01.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch01.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>第一件。 有人问 AI：&quot;9.11 和 9.9 哪个大？&quot; AI 回答：&quot;9.11 大，因为 11 大于 9。&quot;</description>
+</item>
+<item>
+<title>第 2 章　AI 发展史</title>
+<link>https://ai-playbook-nfg.pages.dev/ch02.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch02.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>先问一个问题：为什么现在这波 AI 叫&quot;大模型&quot;，而不叫&quot;人工智能&quot;？</description>
+</item>
+<item>
+<title>第 3 章　AI 产品全景图</title>
+<link>https://ai-playbook-nfg.pages.dev/ch03.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch03.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>老周电脑桌面上有二十个 AI 相关的图标。</description>
+</item>
+<item>
+<title>第 4 章　上手使用：从会问到会干</title>
+<link>https://ai-playbook-nfg.pages.dev/ch04.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch04.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>AI 回：&quot;好的，以下是一段文案：在这个快节奏的时代，让我们一起……（一段谁都能写的废话）&quot;</description>
+</item>
+<item>
+<title>第 5 章　API 与成本：搞懂钱花在哪</title>
+<link>https://ai-playbook-nfg.pages.dev/ch05.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch05.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>他听说&quot;用 API 比订阅便宜&quot;，兴冲冲充了 100 块，接上客户端，开始用。</description>
+</item>
+<item>
+<title>第 6 章　本地部署：把 AI 装进自己电脑</title>
+<link>https://ai-playbook-nfg.pages.dev/ch06.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch06.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>有个哥们，看到网上说&quot;本地部署大模型，隐私安全还免费&quot;，热血上头，花八千配了台机器：RTX 4060 8G 显卡，32G 内存。</description>
+</item>
+<item>
+<title>第 7 章　智能体与自动化：AI 的手脚</title>
+<link>https://ai-playbook-nfg.pages.dev/ch07.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch07.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>&quot;帮我看看我电脑 D 盘里那个&#x27;项目&#x27;文件夹，里面有个 main.py，帮我找出里面的语法错误，改好，然后跑一下看看能不能正常运行。&quot;</description>
+</item>
+<item>
+<title>第 8 章　逆向与安全：把黑盒拆开看</title>
+<link>https://ai-playbook-nfg.pages.dev/ch08.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch08.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>你手机里装了一个 App，点了&quot;激活会员&quot;，它弹出一行字：&quot;请输入卡密&quot;。</description>
+</item>
+<item>
+<title>第 9 章　变现与商业：把技能换成钱</title>
+<link>https://ai-playbook-nfg.pages.dev/ch09.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch09.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>网上有个人，自称&quot;AI 变现导师&quot;，卖 299 的课，卖了 3000 份。</description>
+</item>
+<item>
+<title>第 10 章　工程进阶：想自己造工具</title>
+<link>https://ai-playbook-nfg.pages.dev/ch10.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch10.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>- 通用工具解决不了你的具体问题，你能改 - 你能理解&quot;为什么有些 AI 工具好用、有些难用&quot; - 你能接更贵的单（定制开发  代装  陪聊）</description>
+</item>
+<item>
+<title>第 11 章　硬核进阶：把技术往深里练</title>
+<link>https://ai-playbook-nfg.pages.dev/ch11.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch11.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>说明：本章是全书最难的一章，信息密度最高。看不懂没关系，先跳过，等前面的 Lab 都做完了再回来。</description>
+</item>
+<item>
+<title>第 12 章　附录</title>
+<link>https://ai-playbook-nfg.pages.dev/ch12.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/ch12.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>本章是工具书：术语速查、工具清单、避坑手册、学习资源、练习题库，以及一份&quot;AI 数字人识别清单&quot;。</description>
+</item>
+<item>
+<title>更新日志</title>
+<link>https://ai-playbook-nfg.pages.dev/changelog.html</link>
+<guid isPermaLink="true">https://ai-playbook-nfg.pages.dev/changelog.html</guid>
+<pubDate>Wed, 28 Oct 2026 08:00:00 +0000</pubDate>
+<description>时效声明：本书记载的工具名、版本号、价格、协议规范都会过期。最近一次全站核对：2026-10-29（核对项：MCP 规范版本、REA 现状、Ollama 模型支持、GitHub 热门项目星数、API 价格量级）。建议每 3 个月复查一次；原理与方法类章节（ch01/02/04/09/10/11）不在此列。</description>
+</item>
+</channel>
+</rss>

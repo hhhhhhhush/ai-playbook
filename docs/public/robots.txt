@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 本站为学习用技术教程，允许搜索引擎收录与摘要
+# 引用内容请保留出处：https://ai-playbook-nfg.pages.dev
+
+Sitemap: https://ai-playbook-nfg.pages.dev/sitemap.xml

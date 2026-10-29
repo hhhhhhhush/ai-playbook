@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="320" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">上下文窗口：一张固定大小的桌子</text>
+  <rect x="80" y="80" width="740" height="120" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="6 6"/>
+  <g font-size="12" text-anchor="middle">
+    <rect x="100" y="100" width="130" height="80" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="165" y="130" fill="#991b1b" font-weight="700">最早的消息</text>
+    <text x="165" y="152" fill="#7f1d1d">被挤掉 → 忘了</text>
+
+    <rect x="245" y="100" width="130" height="80" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="310" y="130" fill="#92400e" font-weight="700">中间部分</text>
+    <text x="310" y="152" fill="#92400e">容易被忽略</text>
+
+    <rect x="390" y="100" width="130" height="80" rx="8" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="455" y="130" fill="#065f46" font-weight="700">最近的消息</text>
+    <text x="455" y="152" fill="#065f46">记得最牢</text>
+
+    <rect x="535" y="100" width="130" height="80" rx="8" fill="#e0edff" stroke="#3b6ef5"/>
+    <text x="600" y="130" fill="#1e40af" font-weight="700">空闲空间</text>
+    <text x="600" y="152" fill="#1e40af">还能再塞</text>
+
+    <rect x="680" y="100" width="120" height="80" rx="8" fill="#f2e9ff" stroke="#8b5cf6"/>
+    <text x="740" y="130" fill="#5b21b6" font-weight="700">新消息</text>
+    <text x="740" y="152" fill="#5b21b6">进来</text>
+  </g>
+  <text x="450" y="240" text-anchor="middle" font-size="13" fill="#334155">窗口 = 桌面上能摊开的纸；纸满了，最早的被挤下去</text>
+  <text x="450" y="266" text-anchor="middle" font-size="13" fill="#334155">对策：及时总结 · 分段处理 · 外部记忆 · 长窗口模型</text>
+</svg>

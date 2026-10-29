@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect width="900" height="400" rx="16" fill="#f8fafc"/>
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">AI 产品全景：五个层次，各管一段</text>
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="70" y="70" width="760" height="50" rx="10" fill="#e0edff" stroke="#3b6ef5"/>
+    <text x="450" y="101">① 模型层：GPT / Claude / Qwen / DeepSeek —— 卖的是"智力"</text>
+
+    <rect x="70" y="135" width="760" height="50" rx="10" fill="#e6f7f1" stroke="#12b981"/>
+    <text x="450" y="166">② 通道层：官方 API / 中转站 —— 卖的是"接入和差价"</text>
+
+    <rect x="70" y="200" width="760" height="50" rx="10" fill="#fdf1e3" stroke="#f59e0b"/>
+    <text x="450" y="231">③ 客户端层：ChatBox / Cherry / WorkBuddy —— 卖的是"好用"</text>
+
+    <rect x="70" y="265" width="760" height="50" rx="10" fill="#f2e9ff" stroke="#8b5cf6"/>
+    <text x="450" y="296">④ 智能体层：Codex / Cline / 各种 Agent —— 卖的是"替你干活"</text>
+
+    <rect x="70" y="330" width="760" height="50" rx="10" fill="#0f172a"/>
+    <text x="450" y="361" fill="#ffffff">⑤ 应用层：客服 / 写作 / 编程 / 垂直工具 —— 卖的是"解决问题"</text>
+  </g>
+</svg>
