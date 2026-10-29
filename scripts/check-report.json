@@ -17,7 +17,7 @@
   },
   {
    "file": "ch01.md",
-   "cn": 20909,
+   "cn": 22480,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -190,6 +190,6 @@
    "industry": true
   }
  ],
- "total_cn": 108369,
+ "total_cn": 109940,
  "problems": []
 }

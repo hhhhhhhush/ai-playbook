@@ -17,13 +17,16 @@ if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
 fi
 export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
 
-echo "==> 1/4 生成 RSS"
+echo "==> 1/5 同步章节元数据（字数/阅读时间）"
+python3 scripts/update-meta.py
+
+echo "==> 2/5 生成 RSS"
 python3 scripts/gen-feed.py
 
-echo "==> 2/4 构建"
+echo "==> 3/5 构建"
 npm run docs:build
 
-echo "==> 3/4 校验产物"
+echo "==> 4/5 校验产物"
 test -f docs/.vitepress/dist/index.html || { echo "构建产物缺失" >&2; exit 1; }
 test -f docs/.vitepress/dist/sitemap.xml || { echo "sitemap 缺失" >&2; exit 1; }
 test -f docs/.vitepress/dist/feed.xml || { echo "feed.xml 缺失" >&2; exit 1; }
@@ -31,7 +34,7 @@ PAGES=$(find docs/.vitepress/dist -name '*.html' | wc -l)
 SIZE=$(du -sh docs/.vitepress/dist | cut -f1)
 echo "    HTML 页面: ${PAGES} | 产物大小: ${SIZE}"
 
-echo "==> 4/4 上传到 Cloudflare Pages（项目 ${PROJECT}）"
+echo "==> 5/5 上传到 Cloudflare Pages（项目 ${PROJECT}）"
 npx --yes wrangler@3 pages deploy docs/.vitepress/dist \
   --project-name="$PROJECT" \
   --branch="$BRANCH" \
