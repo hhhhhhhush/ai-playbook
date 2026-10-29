@@ -1,9 +1,9 @@
 {
  "stats": {
-  "text": 297,
+  "text": 307,
   "python": 65,
-  "bash": 33,
-  "json": 10,
+  "bash": 35,
+  "json": 11,
   "python_解析失败(可能是片段)": 4,
   "yaml": 5,
   "javascript": 3,
