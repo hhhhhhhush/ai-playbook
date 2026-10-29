@@ -201,3 +201,28 @@ curl -sL https://ai-playbook-nfg.pages.dev/ch00.html | grep -c ap-quiz
 ```
 
 产物 `dist/` 是草稿，`deploy` 是把它推上线。**单向发布，覆盖式，不是双向同步。**
+
+---
+
+## 9. 脚本清单（v2.0 后）
+
+| 脚本 | 作用 | 何时跑 |
+|---|---|---|
+| `scripts/check.py` | 章节七件套完整性（开场/分节/踩坑/Lab/自检/一句话/延伸/ReadMark/Quiz），ch03–ch11 另查行业观察 | 改完章节 |
+| `scripts/consistency.py` | 术语大小写、跨章引用越界、图片存在性、Lab 编号、H1 唯一性 | 改完章节 |
+| `scripts/site-check.py` | 构建产物体检：标题、图片、内部链接、组件在位、死链 | 每次构建后 |
+| `scripts/deep-check.py` | 深度静态检查：图片真实性、锚点、meta、代码块/表格计数 | 每次构建后 |
+| `scripts/gen-feed.py` | 生成 `/feed.xml`（14 条） | 部署前 |
+| `scripts/deploy.sh` | RSS → 构建 → 校验 → 上传，一条命令 | 部署 |
+| `scripts/fill-quiz-answers.py` | 写入 36 题答案与解析 | 题目变更时 |
+
+**标准流程**
+
+```bash
+python3 scripts/check.py           # 结构
+python3 scripts/consistency.py     # 一致性
+CLOUDFLARE_API_TOKEN=xxx ./scripts/deploy.sh   # 内含 gen-feed + build + 校验 + 上传
+git add -A && git commit -m "..."  # 提交
+```
+
+**git 状态**：已初始化，`.gitignore` 排除 `node_modules/`、`dist/`、`cache/`、`.cf_token`。
