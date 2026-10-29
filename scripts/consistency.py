@@ -96,7 +96,8 @@ for path in files:
 for path in files:
     name = os.path.basename(path)
     text = prose(open(path, encoding="utf-8").read())
-    h1 = re.findall(r"^#\s+(.+)$", text, re.M)
+    # 用 prose() 去掉代码块，避免把 Python 注释 "# 写入" 误判成一级标题
+    h1 = re.findall(r"^#\s+(.+)$", prose(text), re.M)
     if len(h1) != 1:
         issues["H1 数量异常"].append(f"{name}: 有 {len(h1)} 个一级标题")
     for line in re.findall(r"^(#{2,6})\s*$", text, re.M):
