@@ -1,0 +1,14 @@
+{
+ "stats": {
+  "text": 115,
+  "yaml": 11,
+  "python": 41,
+  "bash": 19,
+  "json": 7,
+  "javascript": 3,
+  "sql": 2,
+  "html": 1,
+  "python_解析失败(可能是片段)": 1
+ },
+ "suspicious": []
+}
