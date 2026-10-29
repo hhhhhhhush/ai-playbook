@@ -7,6 +7,7 @@ import PathPicker from './components/PathPicker.vue'
 import ChapterQuiz from './components/ChapterQuiz.vue'
 import MarkRead from './components/MarkRead.vue'
 import NotFound from './components/NotFound.vue'
+import InteractiveRag from './components/InteractiveRag.vue'
 
 export default {
   extends: DefaultTheme,
@@ -22,5 +23,6 @@ export default {
     app.component('PathPicker', PathPicker)
     app.component('ChapterQuiz', ChapterQuiz)
     app.component('MarkRead', MarkRead)
+    app.component('InteractiveRag', InteractiveRag)
   }
 }
