@@ -32,8 +32,11 @@ for path in sorted(glob.glob(os.path.join(DOCS, "ch[0-9][0-9].md"))):
         i += 1
 
 def ok_json(c):
-    try: json.loads(c); return True
-    except Exception: return False
+    try:
+        v = json.loads(c)
+        return isinstance(v, (dict, list))   # 只有对象/数组才算 JSON，单个字符串不算
+    except Exception:
+        return False
 
 def ok_python(c):
     try: ast.parse(c); return True

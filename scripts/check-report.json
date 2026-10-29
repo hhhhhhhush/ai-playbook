@@ -63,11 +63,11 @@
   },
   {
    "file": "ch04.md",
-   "cn": 5764,
+   "cn": 6677,
    "missing": [],
    "h1": true,
    "opening": true,
-   "sections": 17,
+   "sections": 18,
    "pitfall": true,
    "lab": true,
    "checklist": true,
@@ -95,11 +95,11 @@
   },
   {
    "file": "ch06.md",
-   "cn": 5846,
+   "cn": 7311,
    "missing": [],
    "h1": true,
    "opening": true,
-   "sections": 19,
+   "sections": 21,
    "pitfall": true,
    "lab": true,
    "checklist": true,
@@ -111,7 +111,7 @@
   },
   {
    "file": "ch07.md",
-   "cn": 6640,
+   "cn": 7331,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -159,7 +159,7 @@
   },
   {
    "file": "ch10.md",
-   "cn": 4602,
+   "cn": 7310,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -190,6 +190,6 @@
    "industry": true
   }
  ],
- "total_cn": 67895,
+ "total_cn": 73672,
  "problems": []
 }
