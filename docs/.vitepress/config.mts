@@ -19,6 +19,36 @@ const chapters = [
   ['ch12', '第 12 章 附录']
 ]
 
+const chapterMap = Object.fromEntries(chapters)
+
+// 主线分组：读者每走完一段，AI 工作台就多一块能力
+const partGroups = [
+  {
+    text: '开始 · 先看地图',
+    items: ['ch00']
+  },
+  {
+    text: '第一部分 · 建立地基（看懂 AI 是什么）',
+    items: ['ch01', 'ch02', 'ch03']
+  },
+  {
+    text: '第二部分 · 让它开口（会问、会算钱）',
+    items: ['ch04', 'ch05']
+  },
+  {
+    text: '第三部分 · 给它记忆和手脚（本地部署 + 智能体）',
+    items: ['ch06', 'ch07']
+  },
+  {
+    text: '第四部分 · 拆解、工程与商业化',
+    items: ['ch08', 'ch09', 'ch10', 'ch11']
+  },
+  {
+    text: '附录和更新日志',
+    items: ['ch12']
+  }
+]
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'AI 通关手册',
@@ -59,10 +89,11 @@ export default defineConfig({
       { text: '更新日志', link: '/changelog' }
     ],
 
-    // 与原版一致：侧边栏只有 13 章，不带分组标题，也不含更新日志
-    sidebar: chapters.map(([id, name]) => ({
-      text: name,
-      link: `/${id}`
+    // 四段式分区：每段对应「AI 工作台」的一个阶段，见 ch00 主线说明
+    sidebar: partGroups.map((g) => ({
+      text: g.text,
+      collapsed: false,
+      items: g.items.map((id) => ({ text: chapterMap[id], link: `/${id}` }))
     })),
 
     search: {

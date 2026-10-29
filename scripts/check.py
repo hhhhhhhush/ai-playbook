@@ -67,12 +67,13 @@ total_cn = sum(r["cn"] for r in rows)
 print("-" * 72)
 print(f"章节数: {len(rows)} | 汉字合计: {total_cn:,}")
 
-# 字数区间检查
-OUT_OF_RANGE = [(r["file"], r["cn"]) for r in rows if not (3000 <= r["cn"] <= 9000)]
-if OUT_OF_RANGE:
-    print("\n字数超出 3,000–9,000 区间：")
-    for f, c in OUT_OF_RANGE:
+# 字数检查：不设上限（用户 2026-10-30 明确"字数没有限制"），只提示可能偏薄的章节
+THIN = [(r["file"], r["cn"]) for r in rows if r["cn"] < 3000]
+if THIN:
+    print("\n偏薄章节（< 3,000 汉字，仅供参考，导航章可忽略）：")
+    for f, c in THIN:
         print(f"  {f}: {c} 汉字")
+print("\n字数上限：无。标准是读懂/读透/有感悟/有趣味，不是字数。")
 
 if problems:
     print(f"\n结构缺项 {len(problems)} 章：")

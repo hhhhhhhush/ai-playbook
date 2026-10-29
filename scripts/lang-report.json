@@ -1,10 +1,9 @@
 {
  "stats": {
-  "text": 110,
+  "text": 113,
+  "python": 44,
   "yaml": 11,
-  "python": 41,
   "bash": 25,
-  "(空)": 2,
   "json": 7,
   "javascript": 3,
   "sql": 2,
