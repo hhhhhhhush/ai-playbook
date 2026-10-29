@@ -584,3 +584,102 @@
 .ap404-links a:hover {
   text-decoration: underline;
 }
+
+/* ================= 打印样式 ================= */
+@media print {
+  /* 隐藏所有交互与导航元素 */
+  .VPNav,
+  .VPSidebar,
+  .VPDocAside,
+  .VPLocalNav,
+  .VPFooter,
+  .VPDocFooter,
+  .VPSkipLink,
+  .ap-reading-bar,
+  .ap-mark,
+  .ap-quiz,
+  .ap-progress,
+  .ap-picker,
+  .ap-zoom-mask,
+  .ap-zoom-hint {
+    display: none !important;
+  }
+
+  /* 正文铺满 */
+  .VPContent,
+  .VPDoc,
+  .VPDoc .content-container,
+  .vp-doc {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.7;
+    color: #000;
+    background: #fff;
+  }
+
+  /* 标题不孤行、块级元素不跨页断裂 */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000;
+  }
+
+  pre, blockquote, table, figure, img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 链接可读化：正文链接加下划线，外链补 URL */
+  .vp-doc a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .vp-doc a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #555;
+    word-break: break-all;
+  }
+
+  /* 术语虚线与 tooltip 在纸上无意义 */
+  .ap-term {
+    border-bottom: none;
+  }
+
+  .ap-term::after {
+    display: none !important;
+  }
+
+  /* 图片不超出页面宽度 */
+  .vp-doc img {
+    max-width: 100% !important;
+    height: auto !important;
+    cursor: auto;
+  }
+
+  /* 代码块加边框，黑白打印也能分辨 */
+  .vp-doc pre {
+    border: 1px solid #999;
+    background: #f7f7f7 !important;
+    color: #000 !important;
+    font-size: 9pt;
+  }
+
+  .vp-doc table {
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+
+  .vp-doc th,
+  .vp-doc td {
+    border: 1px solid #999;
+    padding: 4px 6px;
+  }
+}
