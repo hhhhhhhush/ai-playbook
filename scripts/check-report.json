@@ -127,7 +127,7 @@
   },
   {
    "file": "ch08.md",
-   "cn": 8675,
+   "cn": 10155,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -190,6 +190,6 @@
    "industry": true
   }
  ],
- "total_cn": 163166,
+ "total_cn": 164646,
  "problems": []
 }
