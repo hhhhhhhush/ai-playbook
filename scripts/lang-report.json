@@ -1,7 +1,7 @@
 {
  "stats": {
-  "text": 329,
-  "python": 65,
+  "text": 334,
+  "python": 66,
   "bash": 48,
   "json": 14,
   "python_解析失败(可能是片段)": 2,
@@ -10,7 +10,9 @@
   "c": 5,
   "sql": 1,
   "dockerfile": 1,
-  "javascript": 2
+  "typescript": 1,
+  "asm": 1,
+  "javascript": 1
  },
  "suspicious": []
 }
