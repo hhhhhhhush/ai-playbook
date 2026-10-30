@@ -1,16 +1,16 @@
 {
  "stats": {
-  "text": 325,
-  "python": 63,
+  "text": 326,
+  "python": 62,
   "bash": 40,
   "json": 13,
   "python_解析失败(可能是片段)": 4,
   "yaml": 4,
   "json_解析失败": 1,
   "c": 4,
-  "javascript": 3,
   "sql": 1,
-  "dockerfile": 1
+  "dockerfile": 1,
+  "javascript": 1
  },
  "suspicious": []
 }
