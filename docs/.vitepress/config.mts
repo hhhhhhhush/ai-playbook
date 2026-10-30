@@ -70,7 +70,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'AI 通关手册' }],
     ['meta', { property: 'og:title', content: 'AI 通关手册 — 从 0 到 1 学透 AI' }],
-    ['meta', { property: 'og:description', content: '13 章 7 万多字，原理讲透、工具会用、动手能做、边界清楚。' }],
+    ['meta', { property: 'og:description', content: '13 章，原理讲透、工具会用、动手能做、边界清楚。' }],
     ['meta', { property: 'og:image', content: `${SITE}/images/hero-illustration.svg` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'AI 通关手册', href: '/feed.xml' }]
