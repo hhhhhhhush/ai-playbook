@@ -2,7 +2,7 @@
  "chapters": [
   {
    "file": "ch00.md",
-   "cn": 6198,
+   "cn": 6209,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -17,7 +17,7 @@
   },
   {
    "file": "ch01.md",
-   "cn": 22480,
+   "cn": 22482,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -79,7 +79,7 @@
   },
   {
    "file": "ch05.md",
-   "cn": 18766,
+   "cn": 18807,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -190,6 +190,6 @@
    "industry": true
   }
  ],
- "total_cn": 188113,
+ "total_cn": 188167,
  "problems": []
 }
