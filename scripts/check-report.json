@@ -159,7 +159,7 @@
   },
   {
    "file": "ch10.md",
-   "cn": 12281,
+   "cn": 13201,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -190,6 +190,6 @@
    "industry": true
   }
  ],
- "total_cn": 178330,
+ "total_cn": 179250,
  "problems": []
 }
