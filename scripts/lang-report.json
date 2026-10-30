@@ -1,11 +1,12 @@
 {
  "stats": {
-  "text": 320,
+  "text": 323,
   "python": 64,
-  "bash": 37,
-  "json": 12,
+  "bash": 39,
+  "json": 13,
   "python_解析失败(可能是片段)": 4,
   "yaml": 5,
+  "json_解析失败": 1,
   "javascript": 3,
   "sql": 2,
   "html": 1,
