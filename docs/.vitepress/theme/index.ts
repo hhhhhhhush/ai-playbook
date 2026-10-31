@@ -10,6 +10,7 @@ import NotFound from './components/NotFound.vue'
 import InteractiveRag from './components/InteractiveRag.vue'
 import ReadingBar from './components/ReadingBar.vue'
 import ChapterIntro from './components/ChapterIntro.vue'
+import StudyPlan from './components/StudyPlan.vue'
 
 export default {
   extends: DefaultTheme,
@@ -27,5 +28,6 @@ export default {
     app.component('ChapterQuiz', ChapterQuiz)
     app.component('MarkRead', MarkRead)
     app.component('InteractiveRag', InteractiveRag)
+    app.component('StudyPlan', StudyPlan)
   }
 }
