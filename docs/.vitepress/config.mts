@@ -44,7 +44,7 @@ const partGroups = [
     items: ['ch08', 'ch09', 'ch10', 'ch11']
   },
   {
-    text: '附录和更新日志',
+    text: '附录',
     items: ['ch12']
   }
 ]
