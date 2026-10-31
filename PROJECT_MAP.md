@@ -2,20 +2,20 @@
 
 > 本项目地图由线上站点于 2026-10-28 反向重建，用于在本地工作区丢失后恢复上下文。
 > 标注 `[待核对]` 的条目需要对照源码/Git 历史确认。
-> **字数基准**：2026-10-30（v4.46）实测，13 章合计 **192,940 汉字**。注：`check.py` 口径不含 ch12（附录规则不同），报 188,113。
+> **字数基准**：2026-10-30（v4.46）实测，13 章合计 **192,994 汉字**。注：`check.py` 口径不含 ch12（附录规则不同），报 188,113。
 
 ---
 
 ## 0. 一句话
 
-面向普通人的 AI 硬核教程站：13 章正文（0–12）+ 更新日志，共 **192,940 字**，12 个显式 Lab 实验，VitePress 构建，托管在 Cloudflare Pages。
+面向普通人的 AI 硬核教程站：13 章正文（0–12）+ 更新日志，共 **192,994 字**，12 个显式 Lab 实验，VitePress 构建，托管在 Cloudflare Pages。
 
 | 项 | 值 |
 |---|---|
 | 线上地址 | https://ai-playbook-nfg.pages.dev |
 | Cloudflare Pages 项目名 | `ai-playbook`（注意：域名才是 ai-playbook-nfg） |
 | RSS | https://ai-playbook-nfg.pages.dev/feed.xml |
-| 正文总量 | 192,940 字（13 章） |
+| 正文总量 | 192,994 字（13 章） |
 | 页面数 | 16（13 章 + changelog + 首页 + 404） |
 | ICP 备案 | 无（pages.dev 为 Cloudflare 域名，查询返回 NOT_FOUND） |
 | sitemap | 已生成，含全部 15 个 URL |
