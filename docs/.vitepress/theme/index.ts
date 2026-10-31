@@ -8,6 +8,7 @@ import ChapterQuiz from './components/ChapterQuiz.vue'
 import MarkRead from './components/MarkRead.vue'
 import NotFound from './components/NotFound.vue'
 import InteractiveRag from './components/InteractiveRag.vue'
+import ReadingBar from './components/ReadingBar.vue'
 
 export default {
   extends: DefaultTheme,
@@ -15,7 +16,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'not-found': () => h(NotFound),
-      'layout-bottom': () => h(GlobalUI)
+      'layout-bottom': () => [h(GlobalUI), h(ReadingBar)]
     })
   },
   enhanceApp({ app }) {
