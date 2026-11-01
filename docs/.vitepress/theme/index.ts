@@ -11,7 +11,6 @@ import InteractiveRag from './components/InteractiveRag.vue'
 import ReadingBar from './components/ReadingBar.vue'
 import ChapterIntro from './components/ChapterIntro.vue'
 import StudyPlan from './components/StudyPlan.vue'
-import NextChapter from './components/NextChapter.vue'
 
 export default {
   extends: DefaultTheme,
@@ -20,8 +19,8 @@ export default {
     return h(DefaultTheme.Layout, null, {
       'not-found': () => h(NotFound),
       'layout-bottom': () => [h(GlobalUI), h(ReadingBar)],
-      'doc-before': () => h(ChapterIntro),
-      'doc-after': () => h(NextChapter)
+      'doc-before': () => h(ChapterIntro)
+      
     })
   },
   enhanceApp({ app }) {
