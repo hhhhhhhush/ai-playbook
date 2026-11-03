@@ -87,6 +87,7 @@ export default defineConfig({
     nav: [
       { text: '开始学习', link: '/ch00' },
       { text: '一句话速览', link: '/summary' },
+      { text: '数据来源', link: '/data-sources' },
       { text: '更新日志', link: '/changelog' }
     ],
 
