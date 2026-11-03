@@ -21,6 +21,11 @@ echo "$r" | grep -q "未发现一致性问题" && out+="一致性  PASS\n" || { 
 
 # 3. 代码块语言标注
 r=$(python3 scripts/validate-lang.py 2>&1)
+if python3 scripts/check-stats.py > /tmp/.stats.log 2>&1; then
+  echo '数据口径 PASS  '$(grep 实际 /tmp/.stats.log)
+else
+  echo '数据口径 FAIL'; cat /tmp/.stats.log; fail=1
+fi
 n=$(echo "$r" | grep -o '疑似标错（标成 text 但能解析成代码）：[0-9]*' | grep -o '[0-9]*$')
 [ "${n:-0}" = "0" ] && out+="语言标注 PASS\n" || { out+="语言标注 FAIL  $n 处标错\n"; fail=1; }
 
