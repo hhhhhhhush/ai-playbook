@@ -7,22 +7,11 @@
 
     <p class="ap-intro-goal">{{ info.can }}</p>
 
-    <div v-if="sections.length" class="ap-intro-toc">
-      <button
-        v-for="s in sections"
-        :key="s.id"
-        class="ap-intro-chip"
-        :title="s.text"
-        @click="jump(s.id)"
-      >
-        {{ s.short }}
-      </button>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vitepress'
 
 // 每章"学完你能"一句话 + 预计分钟（来自各章开头由 update-meta.py 生成的值）
@@ -43,7 +32,6 @@ const INFO: Record<string, { min: number; can: string }> = {
 }
 
 const route = useRoute()
-const sections = ref<{ id: string; text: string; short: string }[]>([])
 
 const slug = computed(() => {
   const m = route.path.match(/\/?(ch\d\d)/)
@@ -51,28 +39,6 @@ const slug = computed(() => {
 })
 const info = computed(() => INFO[slug.value] || null)
 
-function collect() {
-  // 只取正文里的 h2，跳过组件标题
-  const nodes = Array.from(document.querySelectorAll('.vp-doc h2')) as HTMLElement[]
-  sections.value = nodes
-    .filter((el) => el.id && el.textContent)
-    .map((el) => {
-      const text = (el.textContent || '').trim()
-      // 去掉"1.2 "这类编号前缀，只留名字；过长则截断
-      const short = text.replace(/^[0-9]+(\.[0-9]+)?\s*/, '')
-      return { id: el.id, text, short }
-    })
-}
-
-function jump(id: string) {
-  const el = document.getElementById(id)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  history.replaceState(null, '', '#' + id)
-}
-
-onMounted(() => setTimeout(collect, 120))
-watch(() => route.path, () => setTimeout(collect, 260))
 </script>
 
 <style scoped>
@@ -105,36 +71,9 @@ watch(() => route.path, () => setTimeout(collect, 260))
 }
 
 .ap-intro-goal {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 14.5px;
   line-height: 1.65;
-}
-
-.ap-intro-toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ap-intro-chip {
-  max-width: 210px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 3px 9px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.ap-intro-chip:hover {
-  color: var(--vp-c-brand-1, #3451b2);
-  border-color: var(--vp-c-brand-1, #3451b2);
 }
 
 @media (max-width: 640px) {
