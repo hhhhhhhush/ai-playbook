@@ -2,7 +2,7 @@
  "chapters": [
   {
    "file": "ch00.md",
-   "cn": 6522,
+   "cn": 6824,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -17,7 +17,7 @@
   },
   {
    "file": "ch01.md",
-   "cn": 23219,
+   "cn": 23298,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -32,7 +32,7 @@
   },
   {
    "file": "ch02.md",
-   "cn": 17529,
+   "cn": 17716,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -47,7 +47,7 @@
   },
   {
    "file": "ch03.md",
-   "cn": 12986,
+   "cn": 13058,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -63,7 +63,7 @@
   },
   {
    "file": "ch04.md",
-   "cn": 18882,
+   "cn": 19125,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -79,7 +79,7 @@
   },
   {
    "file": "ch05.md",
-   "cn": 18807,
+   "cn": 18845,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -95,7 +95,7 @@
   },
   {
    "file": "ch06.md",
-   "cn": 19648,
+   "cn": 19764,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -111,7 +111,7 @@
   },
   {
    "file": "ch07.md",
-   "cn": 14196,
+   "cn": 14263,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -127,7 +127,7 @@
   },
   {
    "file": "ch08.md",
-   "cn": 14908,
+   "cn": 14938,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -143,7 +143,7 @@
   },
   {
    "file": "ch09.md",
-   "cn": 12801,
+   "cn": 12902,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -175,7 +175,7 @@
   },
   {
    "file": "ch11.md",
-   "cn": 15212,
+   "cn": 15324,
    "missing": [],
    "h1": true,
    "opening": true,
@@ -190,6 +190,6 @@
    "industry": true
   }
  ],
- "total_cn": 189005,
+ "total_cn": 190352,
  "problems": []
 }

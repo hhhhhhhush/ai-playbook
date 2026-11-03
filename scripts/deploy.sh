@@ -21,6 +21,7 @@ echo "==> 1/5 同步章节元数据（字数/阅读时间）"
 python3 scripts/update-meta.py
 
 echo "==> 2/5 生成 RSS"
+python3 scripts/gen-summary.py
 python3 scripts/gen-feed.py
 
 echo "==> 3/5 构建"
