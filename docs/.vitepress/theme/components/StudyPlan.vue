@@ -52,26 +52,28 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import META from '../data/chapter-meta.json'
 
 const CH = [
-  { id: 'ch00', name: '学习地图', min: 18 },
-  { id: 'ch01', name: 'AI 原理', min: 65 },
-  { id: 'ch02', name: '发展史', min: 27 },
-  { id: 'ch03', name: '产品全景', min: 38 },
-  { id: 'ch04', name: '上手使用', min: 52 },
-  { id: 'ch05', name: 'API 成本', min: 56 },
-  { id: 'ch06', name: '本地部署', min: 62 },
-  { id: 'ch07', name: '智能体', min: 44 },
-  { id: 'ch08', name: '逆向安全', min: 45 },
-  { id: 'ch09', name: '变现', min: 36 },
-  { id: 'ch10', name: '工程进阶', min: 47 },
-  { id: 'ch11', name: '硬核进阶', min: 47 },
-  { id: 'ch12', name: '附录', min: 15 }
+  { id: 'ch00', name: '学习地图' },
+  { id: 'ch01', name: 'AI 原理' },
+  { id: 'ch02', name: '发展史' },
+  { id: 'ch03', name: '产品全景' },
+  { id: 'ch04', name: '上手使用' },
+  { id: 'ch05', name: 'API 成本' },
+  { id: 'ch06', name: '本地部署' },
+  { id: 'ch07', name: '智能体' },
+  { id: 'ch08', name: '逆向安全' },
+  { id: 'ch09', name: '变现' },
+  { id: 'ch10', name: '工程进阶' },
+  { id: 'ch11', name: '硬核进阶' },
+  { id: 'ch12', name: '附录' }
 ]
 
+const CH2 = CH.map((c) => ({ ...c, min: (META as any)[c.id]?.min ?? 0 }))
 const OPTS = [15, 30, 45, 60, 90]
 const perDay = ref<number | null>(null)
-const totalMin = CH.reduce((n, c) => n + c.min, 0)
+const totalMin = CH2.reduce((n, c) => n + c.min, 0)
 
 const days = computed(() => (perDay.value ? Math.ceil(totalMin / perDay.value) : 0))
 const weeksText = computed(() => {
@@ -93,7 +95,7 @@ const weeks = computed(() => {
   if (!perDay.value) return []
   const out: { n: number; items: typeof CH; min: number }[] = []
   let acc = 0
-  for (const c of CH) {
+  for (const c of CH2) {
     const weekIdx = Math.floor((acc + c.min - 1) / (perDay.value * 7)) // 按"读完该章的时刻"归周
     acc += c.min
     let w = out.find((x) => x.n === weekIdx + 1)

@@ -13,6 +13,7 @@ import re
 import sys
 import glob
 import os
+import json
 
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 SPEED = 350          # 字/分钟
@@ -48,6 +49,7 @@ def main():
     files = sorted(glob.glob(os.path.join(DOCS, 'ch*.md')))
     files = [f for f in files if not f.endswith('changelog.md')]
     problems = []
+    meta_out = {}
     for path in files:
         text = open(path, encoding='utf-8').read()
         n = count_words(text)
@@ -55,6 +57,7 @@ def main():
         new_line = '预计阅读 **%d 分钟** · 全文约 %s 字' % (minutes, format(n, ','))
         m = re.search(r'预计阅读 \*\*\d+ 分钟\*\* · 全文约 [\d,]+ 字', text)
         name = os.path.basename(path)
+        meta_out[name.replace('.md', '')] = {'min': minutes, 'words': n}
         if not m:
             # 没有元数据行，插在第一个标题后
             lines = text.split('\n')
@@ -77,6 +80,13 @@ def main():
         else:
             open(path, 'w', encoding='utf-8').write(text.replace(old_line, new_line, 1))
             print('%-10s 已更新  %s' % (name, new_line))
+
+    # 供前端组件读取（避免各处硬编码章节时长）
+    out_json = os.path.join(DOCS, '.vitepress', 'theme', 'data', 'chapter-meta.json')
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
+    with open(out_json, 'w', encoding='utf-8') as f:
+        json.dump(meta_out, f, ensure_ascii=False, indent=2, sort_keys=True)
+    print('\n已写出 %s（%d 章）' % (out_json, len(meta_out)))
 
     if check_only and problems:
         print('\n共 %d 处不一致。跑 python3 scripts/update-meta.py 修正。' % len(problems))
