@@ -11,6 +11,7 @@ import InteractiveRag from './components/InteractiveRag.vue'
 import ReadingBar from './components/ReadingBar.vue'
 import ChapterIntro from './components/ChapterIntro.vue'
 import StudyPlan from './components/StudyPlan.vue'
+import RouteTable from './components/RouteTable.vue'
 
 export default {
   extends: DefaultTheme,
@@ -30,5 +31,6 @@ export default {
     app.component('MarkRead', MarkRead)
     app.component('InteractiveRag', InteractiveRag)
     app.component('StudyPlan', StudyPlan)
+    app.component('RouteTable', RouteTable)
   }
 }

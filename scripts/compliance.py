@@ -14,13 +14,17 @@ report = defaultdict(list)
 stats = defaultdict(int)
 
 # ---------- 规则 7：Lab 六要素 ----------
+# 注：书里 Lab 有两种合法版式——
+#   A 单线版：**难度**：⭐⭐☆☆☆　**预计耗时**：30 分钟
+#   B 三档门版：**门槛**：🟢 门①零安装 … 🟡 门② … 🔴 门③（耗时写在 门① 小标题里）
+# 两种都要能识别，否则 B 版式会被误判成"缺要素"。
 LAB_PARTS = {
-    "难度星级": r"难度|★★|★{1,5}",
-    "预计耗时": r"预计耗时|耗时|大约\s*\d+\s*分钟|用时",
-    "目标": r"目标[*\s]*[:：]|\*\*目标\*\*|你会得到|完成后",
-    "分步操作": r"步骤|第一步|1\.\s",
+    "难度星级": r"难度|★★|★{1,5}|门槛|门①",
+    "预计耗时": r"预计耗时|耗时|大约\s*\d+\s*分钟|用时|（\d+\s*分钟|\d+\s*分钟）",
+    "目标": r"目标[*\s]*[:：]|\*\*目标\*\*|你会得到|你能拿到|完成后",
+    "分步操作": r"步骤|第一步|1\.\s|第 1 步|门①",
     "验收标准": r"验收|检查点|你怎么知道.*成功|通过标准",
-    "卡住了": r"卡住|遇到问题|排错|如果失败",
+    "卡住了": r"卡住|遇到问题|排错|如果失败|卡在",
 }
 
 for path in files:
@@ -103,13 +107,41 @@ for path in files:
         stats["has_output"] += 1
 
 # ---------- 规则 6：不画饼（承诺性表述）----------
-PROMISE = [r"保证.{0,6}学会", r"(?<!不)一定.{0,4}能", r"包会", r"学完.{0,8}月入"]
+# 只看"是不是在承诺"。以下都属合法，必须放过，否则脚本自己就成了假阳性制造机：
+#   否定/反思语境（以为…就一定能）、引号内引用他人话术、技术陈述（理论上一定能破）
+PROMISE = [
+    r"保证.{0,6}学会",
+    r"(?<!不)一定.{0,4}能",
+    r"(?<![装安])包会",          # 排除"安装包会注册服务"
+    r"学完.{0,8}月入",
+]
+SAFE_CTX = ["不", "别", "以为", "误", "坑", "错", "假", "话术", "骗", "警惕", "风险",
+            "理论", "原理", "前提", "假设", "如果", "除非", "通常", "大多数", "未必",
+            "没有人", "谁能", "没人"]
+SAFE_QUOTE = ['"', '"', "「", "」", "『", "』", "《", "》"]
+
+
+def _safe(text, m):
+    line_start = text.rfind("\n", 0, m.start()) + 1
+    line_end = text.find("\n", m.end())
+    line = text[line_start: line_end if line_end != -1 else len(text)]
+    if any(q in line for q in SAFE_QUOTE):
+        return True
+    lo = max(line_start, m.start() - 12)
+    hi = min(line_end if line_end != -1 else len(text), m.end() + 12)
+    window = text[lo:hi]
+    return any(w in window for w in SAFE_CTX)
+
+
 for path in files:
     name = os.path.basename(path)
     text = open(path, encoding="utf-8").read()
     for pat in PROMISE:
-        if re.search(pat, text):
-            report["规则6 疑似画饼"].append(f"{name}：{pat}")
+        for m in re.finditer(pat, text):
+            if _safe(text, m):
+                continue
+            ln = text[: m.start()].count("\n") + 1
+            report["规则6 疑似画饼"].append(f"{name}:{ln}：{m.group(0)}")
 
 # ---------- 规则 13：代码一键复制（查构建产物）----------
 if os.path.isdir(DIST):

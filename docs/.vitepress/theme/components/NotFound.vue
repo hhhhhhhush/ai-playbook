@@ -10,13 +10,14 @@
     </div>
 
     <p class="ap404-tip">
-      想找具体内容？点右上角的搜索（或按 <kbd>K</kbd>），直接搜关键词——比如「沙箱」「中转站」「量化」「卡密」。
+      想找具体内容？点右上角的搜索（或按 <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>K</kbd>），直接搜关键词——比如「沙箱」「中转站」「量化」「卡密」。
     </p>
 
     <div class="ap404-links">
       <span>常去的地方：</span>
       <a href="/ch00.html">学习地图</a>
       <a href="/ch04.html">上手使用</a>
+      <a href="/about.html">关于与反馈</a>
       <a href="/ch07.html">智能体</a>
       <a href="/ch12.html">附录</a>
       <a href="/changelog.html">更新日志</a>

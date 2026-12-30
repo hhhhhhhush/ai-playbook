@@ -25,7 +25,7 @@ PARTS = [
 rows = []
 problems = []
 
-# 只检查正文章节；changelog 与附录 ch12 规则不同
+# 只检查正文章节；changelog 已移出 docs（不在站点里）
 files = sorted(
     f for f in glob.glob(os.path.join(DOCS, "ch[0-9][0-9].md"))
     if not f.endswith("ch12.md")

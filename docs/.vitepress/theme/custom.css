@@ -352,6 +352,114 @@
   color: var(--vp-c-text-3);
 }
 
+/* ---------- 续读按钮（首页学习进度面板） ---------- */
+.ap-continue-row {
+  margin: 18px 0 4px;
+}
+
+.ap-continue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--ap-brand);
+  border-radius: var(--ap-radius);
+  background: var(--vp-c-bg);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ap-continue:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.ap-continue.is-empty {
+  border-color: var(--ap-border);
+}
+
+.ap-continue-play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ap-brand);
+  color: #fff;
+  font-size: 14px;
+}
+
+.ap-continue.is-empty .ap-continue-play {
+  background: var(--vp-c-default-soft);
+  color: var(--ap-brand);
+}
+
+.ap-continue-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ap-continue-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.ap-continue-meta {
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-continue-arrow {
+  flex: none;
+  font-size: 18px;
+  color: var(--ap-brand);
+}
+
+.ap-chapter.is-last {
+  color: var(--ap-brand);
+  background: var(--ap-brand-soft);
+}
+
+.ap-last-tag {
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--ap-brand);
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+/* ---------- 路线进度（进度面板内） ---------- */
+.ap-route-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 2px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+.ap-route-name {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.ap-route-skip {
+  opacity: 0.75;
+}
+
 /* ---------- 顶部阅读进度条 ---------- */
 .ap-reading-bar {
   position: fixed;
@@ -793,3 +901,28 @@
     font-size: 12px;
   }
 }
+
+/* ---------- 移动端收尾（2026-12-30） ---------- */
+@media (max-width: 640px) {
+  /* 术语悬浮卡在窄屏会撑出横向滚动：窄屏隐藏，hover 时再显示（touch 无 hover） */
+  .ap-term::after {
+    display: none;
+  }
+  .ap-term:hover::after {
+    display: block;
+  }
+
+  /* 宽表格在窄屏改为可横向滚动的块，不再把正文顶出去 */
+  .vp-doc table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vp-doc table th,
+  .vp-doc table td {
+    white-space: normal;
+  }
+}
+

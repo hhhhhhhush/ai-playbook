@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """从 13 章正文抽取每节的「一句话版本」，生成 docs/summary.md。
 改正文后重跑即可，不要手改 summary.md。"""
-import re, glob, os, html
+import re, glob, os, html, unicodedata
 
 DOCS = os.path.join(os.path.dirname(__file__), '..', 'docs')
 OUT = os.path.join(DOCS, 'summary.md')
@@ -19,7 +19,7 @@ lines = [
     '> 想知道"为什么"，再点标题回正文。',
     '',
     '::: tip 生成方式',
-    '本页由 `scripts/gen-summary.py` 自动生成——改正文后重新跑一次即可，不要手改。',
+    '本页从正文自动抽取，改正文后重新生成即可。',
     ':::',
     '',
 ]
@@ -44,9 +44,15 @@ for f in sorted(glob.glob(os.path.join(DOCS, 'ch[0-9][0-9].md'))):
         slug = os.path.basename(f).replace('.md', '')
         anchor = head[3:].strip().lower()
         # VitePress 的锚点规则：去掉标点，空格转 -
-        aid = re.sub(r'[^\w\u4e00-\u9fa5\s-]', '', anchor)
-        aid = re.sub(r'\s+', '-', aid).strip('-')
-        rows.append(f'- **{sec_title}** — {sent}')
+        # 与 VitePress 的 slugify 保持一致：
+        # NFKD → 去组合符/控制符 → rSpecial 替换为 '-' → 合并/去首尾 '-' → 数字开头加 '_'
+        aid = unicodedata.normalize('NFKD', anchor)
+        aid = ''.join(c for c in aid if unicodedata.category(c) not in ('Mn', 'Cc'))
+        aid = re.sub(r'[\s~`!@#$%^&*()\-_+=\[\]{}|\\;:"\'\u201c\u201d\u2018\u2019<>,.?/]+', '-', aid)
+        aid = re.sub(r'-{2,}', '-', aid).strip('-')
+        if re.match(r'\d', aid):
+            aid = '_' + aid
+        rows.append(f'- **[{sec_title}](/{slug}.html#{aid})** — {sent}')
         total += 1
     if rows:
         lines.append(f'## {ctitle}')

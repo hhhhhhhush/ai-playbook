@@ -1,54 +1,54 @@
 {
   "ch00": {
     "min": 20,
-    "words": 6924
+    "words": 7078
   },
   "ch01": {
-    "min": 67,
-    "words": 23498
+    "min": 68,
+    "words": 23706
   },
   "ch02": {
-    "min": 27,
-    "words": 9405
+    "min": 51,
+    "words": 17683
   },
   "ch03": {
     "min": 38,
-    "words": 13203
+    "words": 13277
   },
   "ch04": {
-    "min": 53,
-    "words": 18526
+    "min": 54,
+    "words": 19071
   },
   "ch05": {
-    "min": 56,
-    "words": 19577
+    "min": 59,
+    "words": 20544
   },
   "ch06": {
-    "min": 63,
-    "words": 21974
+    "min": 66,
+    "words": 22994
   },
   "ch07": {
-    "min": 44,
-    "words": 15406
+    "min": 45,
+    "words": 15763
   },
   "ch08": {
-    "min": 46,
-    "words": 15951
+    "min": 48,
+    "words": 16904
   },
   "ch09": {
-    "min": 37,
-    "words": 12806
+    "min": 38,
+    "words": 13171
   },
   "ch10": {
-    "min": 47,
-    "words": 16571
+    "min": 52,
+    "words": 18129
   },
   "ch11": {
-    "min": 47,
-    "words": 16456
+    "min": 51,
+    "words": 17893
   },
   "ch12": {
-    "min": 15,
-    "words": 5197
+    "min": 16,
+    "words": 5603
   }
 }

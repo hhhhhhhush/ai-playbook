@@ -3,8 +3,9 @@
 import os, re, json
 from bs4 import BeautifulSoup
 
-DIST = "/user/workspace/ai-playbook/docs/.vitepress/dist"
-SRC = "/user/workspace/ai-playbook/docs"
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(HERE, "..", "docs", ".vitepress", "dist")
+SRC = os.path.join(HERE, "..", "docs")
 
 pages = sorted(f for f in os.listdir(DIST) if f.endswith(".html"))
 issues = []

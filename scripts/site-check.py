@@ -3,7 +3,8 @@
 import os, re, json
 from bs4 import BeautifulSoup
 
-DIST = "/user/workspace/ai-playbook/docs/.vitepress/dist"
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(HERE, "..", "docs", ".vitepress", "dist")
 
 pages = sorted(f for f in os.listdir(DIST) if f.endswith(".html"))
 report = []

@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""生成 RSS 2.0 feed：读 docs/ch*.md 的 h1 与首段摘要，输出 docs/public/feed.xml"""
+"""生成 RSS 2.0 feed：读 docs/ch*.md 的 h1 与首段摘要，输出 docs/public/feed.xml（不含更新日志）"""
 import os, re, html, json, datetime
 
-DOCS = "/user/workspace/ai-playbook/docs"
+DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 OUT = os.path.join(DOCS, "public", "feed.xml")
 SITE = "https://ai-playbook-nfg.pages.dev"
-BUILD_DATE = datetime.datetime(2026, 10, 28, 12, 0, 0)
+# 日期不写死：取章节文件自身的修改时间，改哪章 feed 就跟到哪章（AGENTS 3.5 活数据铁律）
 
-files = sorted(
-    [f for f in os.listdir(DOCS) if re.fullmatch(r"ch\d{2}\.md", f)]
-) + (["changelog.md"] if os.path.exists(os.path.join(DOCS, "changelog.md")) else [])
+files = sorted(f for f in os.listdir(DOCS) if re.fullmatch(r"ch\d{2}\.md", f))
 
 items = []
 for f in files:
@@ -32,13 +30,18 @@ for f in files:
             break
     slug = f[:-3]
     url = f"{SITE}/{slug}.html" if slug != "index" else SITE + "/"
+    src = os.path.join(DOCS, f)
+    mtime = datetime.datetime.utcfromtimestamp(os.path.getmtime(src))
     items.append({
         "title": title,
         "link": url,
         "guid": url,
         "desc": desc,
-        "date": BUILD_DATE.strftime("%a, %d %b %Y 08:00:00 +0000"),
+        "date": mtime.strftime("%a, %d %b %Y %H:%M:%S +0000"),
+        "mtime": mtime,
     })
+
+LATEST = max([it["mtime"] for it in items]) if items else datetime.datetime.utcnow()
 
 parts = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -47,7 +50,7 @@ parts = ['<?xml version="1.0" encoding="UTF-8"?>',
          f'<link>{SITE}/</link>',
          f'<description>从 0 到 1 学透 AI：原理讲透、工具会用、动手能做、边界清楚</description>',
          f'<language>zh-CN</language>',
-         f'<lastBuildDate>{BUILD_DATE.strftime("%a, %d %b %Y 08:00:00 +0000")}</lastBuildDate>',
+         f'<lastBuildDate>{LATEST.strftime("%a, %d %b %Y %H:%M:%S +0000")}</lastBuildDate>',
          f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml" />']
 
 for it in items:

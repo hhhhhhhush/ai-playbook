@@ -88,7 +88,8 @@ export default defineConfig({
       { text: '开始学习', link: '/ch00' },
       { text: '一句话速览', link: '/summary' },
       { text: '数据来源', link: '/data-sources' },
-      { text: '更新日志', link: '/changelog' }
+      { text: '关于与反馈', link: '/about' },
+      { text: '更新说明', link: '/changelog' }
     ],
 
     // 四段式分区：每段对应「AI 工作台」的一个阶段，见 ch00 主线说明
@@ -125,8 +126,8 @@ export default defineConfig({
     externalLinkIcon: true,
 
     footer: {
-      message: '本手册用于学习与研究，技术内容请在自己拥有或获得授权的环境中实践。',
-      copyright: '© 2026 AI 通关手册'
+      message: '本手册用于学习与研究，技术内容请在自己拥有或获得授权的环境中实践。发现错误？<a href="/about.html">反馈入口</a>',
+      copyright: '© 2026 AI 通关手册 · -山里人'
     }
   }
 })

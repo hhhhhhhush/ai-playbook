@@ -2,7 +2,9 @@
 """给 quiz.json 补正确答案与解析（按选项索引，0=A）"""
 import json
 
-P = "/user/workspace/ai-playbook/docs/.vitepress/theme/data/quiz.json"
+import os
+P = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                 "..", "docs", ".vitepress", "theme", "data", "quiz.json")
 d = json.load(open(P, encoding="utf-8"))
 
 ANS = {

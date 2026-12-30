@@ -11,18 +11,22 @@
         <em>{{ last.pct }}%</em>
       </span>
     </button>
+    <span v-if="isChapter" class="ap-readpct">{{ pct }}%</span>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
 
 const route = useRoute()
 const KEY = 'aiph:last'
+const RESTORE_KEY = 'aiph:restore'
 
 const pct = ref(0)
-const last = ref<{ path: string; title: string; pct: number; ts: number } | null>(null)
+const last = ref<{ path: string; title: string; pct: number; anchor?: string; ts: number } | null>(
+  null
+)
 let writeAt = 0
 
 const isChapter = computed(() => /^\/ch\d\d/.test(route.path))
@@ -39,6 +43,19 @@ function readLast() {
   }
 }
 
+/** 取视口上方最近的标题锚点，作为"读到哪一段"的定位依据 */
+function currentAnchor(): string {
+  const headings = document.querySelectorAll<HTMLElement>('.vp-doc h2[id], .vp-doc h3[id]')
+  if (!headings.length) return ''
+  const line = 120
+  let anchor = ''
+  for (const h of headings) {
+    if (h.getBoundingClientRect().top <= line) anchor = h.id
+    else break
+  }
+  return anchor
+}
+
 function onScroll() {
   const el = document.documentElement
   const max = el.scrollHeight - el.clientHeight
@@ -51,7 +68,13 @@ function onScroll() {
   try {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ path: route.path, title, pct: pct.value, ts: Date.now() })
+      JSON.stringify({
+        path: route.path,
+        title,
+        pct: pct.value,
+        anchor: currentAnchor(),
+        ts: Date.now()
+      })
     )
   } catch {
     /* 存储满了就忽略，不影响阅读 */
@@ -60,13 +83,22 @@ function onScroll() {
 
 function resume() {
   if (!last.value) return
-  // 用 sessionStorage 传递"要恢复到的位置"，落地页读到后滚动
+  const base = last.value.path.replace(/\.html$/, '') + '.html'
+  // 优先用标题锚点定位到具体段落
+  if (last.value.anchor) {
+    location.href = `${base}#${encodeURIComponent(last.value.anchor)}`
+    return
+  }
+  // 没有锚点则用百分比兜底
   try {
-    sessionStorage.setItem('aiph:restore', String(last.value.pct))
+    sessionStorage.setItem(
+      RESTORE_KEY,
+      JSON.stringify({ path: last.value.path, pct: last.value.pct })
+    )
   } catch {
     /* 忽略 */
   }
-  location.href = last.value.path.replace(/\.html$/, '') + '.html'
+  location.href = base
 }
 
 let raf = 0
@@ -78,28 +110,50 @@ function handler() {
   })
 }
 
+/** 从"续读"跳过来时，按百分比兜底恢复位置（有锚点的由浏览器直接滚到标题） */
+function restoreByPct() {
+  let pctTarget: number | null = null
+  try {
+    const raw = sessionStorage.getItem(RESTORE_KEY)
+    if (!raw) return
+    sessionStorage.removeItem(RESTORE_KEY)
+    if (raw.startsWith('{')) {
+      const parsed = JSON.parse(raw)
+      if (parsed && parsed.path === route.path && typeof parsed.pct === 'number') {
+        pctTarget = parsed.pct
+      }
+    } else {
+      pctTarget = Number(raw)
+    }
+  } catch {
+    pctTarget = null
+  }
+  if (pctTarget == null || Number.isNaN(pctTarget)) return
+  const target = Math.max(0, Math.min(100, pctTarget))
+  setTimeout(() => {
+    const el = document.documentElement
+    const max = el.scrollHeight - el.clientHeight
+    if (max > 0) window.scrollTo({ top: (target / 100) * max, behavior: 'auto' })
+  }, 400)
+}
+
 onMounted(() => {
   readLast()
   onScroll()
   window.addEventListener('scroll', handler, { passive: true })
   window.addEventListener('aiph:update', readLast)
-
-  // 如果是从"续读"跳过来的，恢复到上次的位置
-  try {
-    const restore = sessionStorage.getItem('aiph:restore')
-    if (restore) {
-      sessionStorage.removeItem('aiph:restore')
-      const target = Math.max(0, Math.min(100, Number(restore) || 0))
-      setTimeout(() => {
-        const el = document.documentElement
-        const max = el.scrollHeight - el.clientHeight
-        if (max > 0) window.scrollTo({ top: (target / 100) * max, behavior: 'smooth' })
-      }, 400)
-    }
-  } catch {
-    /* 忽略 */
-  }
+  restoreByPct()
 })
+
+// VitePress 是 SPA：同标签页内切换章节不会重新挂载组件
+watch(
+  () => route.path,
+  () => {
+    readLast()
+    pct.value = 0
+    restoreByPct()
+  }
+)
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handler)
@@ -116,6 +170,22 @@ onUnmounted(() => {
   background: var(--vp-c-brand-1, #3451b2);
   z-index: 60;
   transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+.ap-readpct {
+  position: fixed;
+  top: 4px;
+  right: 16px;
+  z-index: 61;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--vp-c-bg, #fff);
+  border: 1px solid var(--vp-c-divider);
+  font-size: 10px;
+  line-height: 16px;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 

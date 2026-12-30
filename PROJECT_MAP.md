@@ -2,23 +2,23 @@
 
 > 本项目地图由线上站点于 2026-10-28 反向重建，用于在本地工作区丢失后恢复上下文。
 > 标注 `[待核对]` 的条目需要对照源码/Git 历史确认。
-> **字数基准**：2026-10-30（v4.46）实测，13 章合计 **192,994 汉字**。注：`check.py` 口径不含 ch12（附录规则不同），报 188,113。
+> **字数基准**：2026-11-12（v4.65）实测，13 章合计 **195,225 汉字**。注：`check.py` 口径不含 ch12（附录规则不同），报 190,514。
 
 ---
 
 ## 0. 一句话
 
-面向普通人的 AI 硬核教程站：13 章正文（0–12）+ 更新日志，共 **192,994 字**，12 个显式 Lab 实验，VitePress 构建，托管在 Cloudflare Pages。
+面向普通人的 AI 硬核教程站：13 章正文（0–12）+ 更新日志，共 **195,225 字**，12 个显式 Lab 实验，VitePress 构建，托管在 Cloudflare Pages。
 
 | 项 | 值 |
 |---|---|
 | 线上地址 | https://ai-playbook-nfg.pages.dev |
 | Cloudflare Pages 项目名 | `ai-playbook`（注意：域名才是 ai-playbook-nfg） |
 | RSS | https://ai-playbook-nfg.pages.dev/feed.xml |
-| 正文总量 | 192,994 字（13 章） |
-| 页面数 | 16（13 章 + changelog + 首页 + 404） |
+| 正文总量 | 195,225 字（13 章） |
+| 页面数 | 18（13 章 + changelog + summary + data-sources + 首页 + 404） |
 | ICP 备案 | 无（pages.dev 为 Cloudflare 域名，查询返回 NOT_FOUND） |
-| sitemap | 已生成，含全部 15 个 URL |
+| sitemap | 已生成，含全部 17 个 URL |
 
 ---
 
@@ -209,21 +209,30 @@ curl -sL https://ai-playbook-nfg.pages.dev/ch00.html | grep -c ap-quiz
 
 | 脚本 | 作用 | 何时跑 |
 |---|---|---|
+| **`scripts/check-all.py`** | **一键跑完下面全部 7 项 + 合规，只输出 PASS/FAIL（v4.65 新增，跨平台）** | **每次改动** |
 | `scripts/check.py` | 章节七件套完整性（开场/分节/踩坑/Lab/自检/一句话/延伸/ReadMark/Quiz），ch03–ch11 另查行业观察 | 改完章节 |
 | `scripts/consistency.py` | 术语大小写、跨章引用越界、图片存在性、Lab 编号、H1 唯一性 | 改完章节 |
+| `scripts/check-stats.py` | 校验正文写死的结构数：章数/Lab/题数/**代码块总数/示意图数/真代码数** | 每次改动 |
+| `scripts/validate-lang.py` | 代码块语言标注是否标错 | 改完章节 |
+| `scripts/update-meta.py` | 生成 chapter-meta.json（每章时长/字数），`--check` 只校验 | 每次构建前 |
 | `scripts/site-check.py` | 构建产物体检：标题、图片、内部链接、组件在位、死链 | 每次构建后 |
 | `scripts/deep-check.py` | 深度静态检查：图片真实性、锚点、meta、代码块/表格计数 | 每次构建后 |
-| `scripts/gen-feed.py` | 生成 `/feed.xml`（14 条） | 部署前 |
-| `scripts/deploy.sh` | RSS → 构建 → 校验 → 上传，一条命令 | 部署 |
+| `scripts/compliance.py` | Lab 六要素、画饼、营销腔、本章产出卡、复制按钮 | 每次改动 |
+| `scripts/gen-summary.py` | 从 13 章抽取每节一句话，生成 `/summary`（123 条）**不要手改 summary.md** | 改完章节 |
+| `scripts/gen-feed.py` | 生成 `/feed.xml`（14 条），日期取各章 mtime | 部署前 |
+| `scripts/deploy.sh` | meta → summary → RSS → 构建 → 校验 → 上传，一条命令 | 部署 |
 | `scripts/fill-quiz-answers.py` | 写入 36 题答案与解析 | 题目变更时 |
 
 **标准流程**
 
 ```bash
-python3 scripts/check.py           # 结构
-python3 scripts/consistency.py     # 一致性
-CLOUDFLARE_API_TOKEN=xxx ./scripts/deploy.sh   # 内含 gen-feed + build + 校验 + 上传
+python scripts/check-all.py        # 8 项全绿再往下（Windows/Linux 都能跑）
+python scripts/gen-summary.py      # 正文改了就重生成 /summary
+CLOUDFLARE_API_TOKEN=xxx ./scripts/deploy.sh   # 内含 meta + summary + feed + build + 校验 + 上传
 git add -A && git commit -m "..."  # 提交
 ```
+
+> **Windows 环境注记（v4.65）**：本机没有 `python3`（只有 `python`）、没有 bash（WSL 未装）、系统禁跑 `.ps1`。
+> 因此 `check-all.sh` 只是一层三行壳子，真逻辑在 `check-all.py`。部署走 Git Bash 或 WSL，或手动分步执行 `deploy.sh` 里的命令。
 
 **git 状态**：已初始化，`.gitignore` 排除 `node_modules/`、`dist/`、`cache/`、`.cf_token`。

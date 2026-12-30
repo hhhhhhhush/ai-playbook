@@ -18,6 +18,31 @@ RULES = [
     (r'(\d+) 个 ?Lab 全', n_lab, 'Lab 总数'),
 ]
 
+# 代码块口径：text/无标注算"文字示意图"，其余算"真代码和命令"
+# ch00 用它来解释"灰方块不用怕"，数字会随章节改动变化，必须校验
+FENCE = chr(96) * 3
+TEXTISH = ('', 'text', 'plain', 'txt', 'markdown', 'md', 'diff')
+n_blocks = n_diagram = n_real = 0
+for c in chapters:
+    inb = False
+    for line in open(c, encoding='utf-8').read().split('\n'):
+        st = line.strip()
+        if st.startswith(FENCE):
+            if not inb:
+                lang = st[3:].strip().lower()
+                n_blocks += 1
+                if lang in TEXTISH:
+                    n_diagram += 1
+                else:
+                    n_real += 1
+            inb = not inb
+
+RULES += [
+    (r'全书 \*\*(\d+) 个代码块\*\*', n_blocks, '代码块总数'),
+    (r'\*\*(\d+) 个其实是文字示意图\*\*', n_diagram, '文字示意图数'),
+    (r'真正的代码和命令只有 \*\*(\d+) 个\*\*', n_real, '真代码数'),
+]
+
 bad = []
 for path in glob.glob(os.path.join(DOCS, '*.md')):
     name = os.path.basename(path)
@@ -32,6 +57,7 @@ for path in glob.glob(os.path.join(DOCS, '*.md')):
                 bad.append(f'{name}:{line}  {label}写作 {got}，实际 {want}')
 
 print(f'实际：{n_files} 个章节文件（正文 {n_body} + 第0章）/ {n_lab} 个 Lab / {n_quiz} 道测验')
+print(f'      {n_blocks} 个代码块（文字示意图 {n_diagram} / 真代码 {n_real}）')
 if bad:
     print('\n不一致：')
     for b in bad: print('  ' + b)
