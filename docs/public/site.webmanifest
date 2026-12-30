@@ -4,8 +4,8 @@
   "description": "从 0 到 1 学透 AI：原理、工具、智能体、安全、变现",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f7fa",
-  "theme_color": "#253b70",
+  "background_color": "#ffffff",
+  "theme_color": "#3b6ef5",
   "lang": "zh-CN",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },

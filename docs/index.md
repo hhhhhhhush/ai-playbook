@@ -1,52 +1,37 @@
 ---
-layout: page
-pageClass: ap-home
+layout: home
 title: AI 通关手册
 titleTemplate: false
+
+hero:
+  name: AI 通关手册
+  text: 从 0 造一个你自己的 AI 工作台
+  tagline: 13 章，一路给它装零件——会说话、读你的资料、自己上网查、每天自己跑，最后变成能给别人用的东西。
+  image:
+    src: /images/hero-illustration.svg
+    alt: AI 通关手册
+  actions:
+    - theme: brand
+      text: 先看要造什么
+      link: /ch00
+    - theme: alt
+      text: 直接开始第 1 章
+      link: /ch01
+
+features:
+  - title: 一条主线，不是 13 篇文章
+    details: 全书只干一件事——把「你的 AI 工作台」从零造出来。每章给它加一块能力，读完手上真有东西，不是只记住几个名词。
+  - title: 讲原理，不讲咒语
+    details: 从"猜下一个字"讲到 Transformer，每个概念都配大白话解释和生活类比。**前四章不要求任何基础**，后半程会需要边学边补代码和命令行。
+  - title: 关键原理都能亲手看见
+    details: 最难讲清的地方配可复制的代码，不装第三方库就能跑。你会亲眼看见 AI"猜下一个字"，而不是听我说它在猜。
+  - title: 每章都写「这方案会在哪崩」
+    details: 不只教怎么搭起来，还教它在什么情况下会坏、坏了怎么兜、什么时候压根不该用 AI。
+  - title: 13 章配 12 个 Lab，每个都有必过门
+    details: 从搭知识库到写 Agent、从打靶场到本地跑模型，每个实验都有难度、耗时、步骤和门槛；**必做门过了就算过关**，挑战门按需选做。
+  - title: 硬核章节不删减
+    details: 第 8 章逆向与安全、第 11 章硬核进阶，技术路径完整写出，标清实锤和推测，不讲空话。
 ---
-
-<style>
-.ap-home .container { max-width: 900px; margin: 0 auto; padding: 32px 20px; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f7fa; }
-.ap-home .header { text-align: center; margin-bottom: 28px; }
-.ap-home h1 { font-size: 36px; color: #1a1a1a; margin: 0 0 10px; letter-spacing: 0.5px; }
-.ap-home .subtitle { color: #666; font-size: 17px; margin-bottom: 20px; line-height: 1.6; }
-.ap-home .action-bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; margin-bottom: 32px; }
-.ap-home .btn-primary { background: #253b70; color: #fff; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-.ap-home .btn-primary:hover { background: #48b8d0; }
-.ap-home .meta-tag { background: #e8edf6; color: #444; padding: 6px 10px; border-radius: 8px; font-size: 13px; line-height: 1; }
-.ap-home .hero-card { border-radius: 12px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 6px 18px rgba(37, 59, 112, 0.12); background: #253b70; }
-.ap-home .hero-card img { display: block; width: 100%; height: auto; }
-.ap-home .footer-note { text-align: center; color: #555; font-size: 15px; margin-bottom: 24px; }
-
-/* 深色模式：不改规范色，只把卡片周围的页面底色交给 VitePress 变量 */
-.dark .ap-home .container { background: var(--vp-c-bg); }
-.dark .ap-home h1 { color: var(--vp-c-text-1); }
-.dark .ap-home .subtitle { color: var(--vp-c-text-2); }
-.dark .ap-home .footer-note { color: var(--vp-c-text-2); }
-.dark .ap-home .meta-tag { background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); }
-</style>
-
-<div class="container">
-  <div class="header">
-    <h1>AI 通关手册</h1>
-    <div class="subtitle">写给普通人的 AI 入门与工程教程 — 从「猜下一个字」，到一个能替你干活的 AI 工作台</div>
-    <div class="action-bar">
-      <a href="https://ai-playbook-nfg.pages.dev" class="btn-primary">在线阅读</a>
-      <span class="meta-tag">MIT</span>
-      <span class="meta-tag">last commit · today</span>
-      <span class="meta-tag">stars · 0</span>
-    </div>
-  </div>
-
-  <div class="hero-card">
-    <img src="/banner.png" alt="AI 通关手册 从 0 到 1 学透 AI" width="100%">
-  </div>
-
-  <div class="footer-note">
-    13 章 · 12 个动手 Lab · 四条阅读路线 · 全站可离线当工具书查阅
-  </div>
-</div>
-
 
 
 <ProgressTracker />

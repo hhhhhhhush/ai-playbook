@@ -66,12 +66,12 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     ['link', { rel: 'apple-touch-icon', href: '/icon-192.png' }],
-    ['meta', { name: 'theme-color', content: '#253b70' }],
+    ['meta', { name: 'theme-color', content: '#3451b2' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'AI 通关手册' }],
     ['meta', { property: 'og:title', content: 'AI 通关手册 — 从 0 到 1 学透 AI' }],
     ['meta', { property: 'og:description', content: '13 章，原理讲透、工具会用、动手能做、边界清楚。' }],
-    ['meta', { property: 'og:image', content: `${SITE}/og-image.png` }],
+    ['meta', { property: 'og:image', content: `${SITE}/images/hero-illustration.svg` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'AI 通关手册', href: '/feed.xml' }]
   ],
