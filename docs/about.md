@@ -22,7 +22,7 @@
 
 ## 怎么反馈
 
-在 GitHub 上搜索 [ai-playbook 仓库](https://github.com/search?q=ai-playbook&type=repositories)（或直接给维护者留言）。反馈时不要附上令牌、密码或他人的个人信息。
+在 [GitHub 仓库 hhhhhhhush/ai-playbook](https://github.com/hhhhhhhush/ai-playbook) 提 Issue（或直接给维护者留言）。反馈时不要附上令牌、密码或他人的个人信息。
 
 ## 说明
 
