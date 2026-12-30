@@ -4,12 +4,12 @@
 
 **写给普通人的 AI 入门与工程教程 —— 从「猜下一个字」，到一个能替你干活的 AI 工作台。**
 
-[![在线阅读](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%98%85%E8%AF%BB-ai--playbook--nfg.pages.dev-2ea44f?style=for-the-badge)](https://ai-playbook-nfg.pages.dev)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/hhhhhhhush/ai-playbook?style=flat-square&label=last%20commit)](https://github.com/hhhhhhhush/ai-playbook/commits/main)
-[![Stars](https://img.shields.io/github/stars/hhhhhhhush/ai-playbook?style=flat-square&label=stars)](https://github.com/hhhhhhhush/ai-playbook/stargazers)
+[![在线阅读](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%98%85%E8%AF%BB-ai--playbook--nfg.pages.dev-253b70?style=for-the-badge)](https://ai-playbook-nfg.pages.dev)
+[![License](https://img.shields.io/badge/license-MIT-e8edf6?style=flat-square&labelColor=e8edf6)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/hhhhhhhush/ai-playbook?style=flat-square&label=last%20commit&labelColor=e8edf6&color=e8edf6)](https://github.com/hhhhhhhush/ai-playbook/commits/main)
+[![Stars](https://img.shields.io/github/stars/hhhhhhhush/ai-playbook?style=flat-square&label=stars&labelColor=e8edf6&color=e8edf6)](https://github.com/hhhhhhhush/ai-playbook/stargazers)
 
-<a href="https://ai-playbook-nfg.pages.dev"><img src="https://raw.githubusercontent.com/hhhhhhhush/ai-playbook/main/docs/public/og-image.png" width="640" alt="AI 通关手册"></a>
+<a href="https://ai-playbook-nfg.pages.dev"><img src="https://raw.githubusercontent.com/hhhhhhhush/ai-playbook/main/docs/public/banner.png" width="900" alt="AI 通关手册"></a>
 
 *13 章 · 12 个动手 Lab · 四条阅读路线 · 全站可离线当工具书查*
 

@@ -4,6 +4,22 @@
 
 **时效声明**：本书记载的**工具名、版本号、价格、协议规范**都会过期。最近一次全站核对：**2026-10-29**（核对项：MCP 规范版本、REA 现状、Ollama 模型支持、GitHub 热门项目星数、API 价格量级）。建议**每 3 个月复查一次**；原理与方法类章节（ch01/02/04/09/10/11）不在此列。
 
+## v4.87 · 2026-12-30
+
+**视觉规范落地：配色统一、首页方案 1、双封面重画**
+
+### 改了什么
+- `custom.css`：`--ap-brand` `#3451b2 → #253b70`；`config.mts` theme-color `#3451b2 → #253b70`；`site.webmanifest` theme_color `#3b6ef5 → #253b70`、background `#ffffff → #f5f7fa`。
+- 首页 `docs/index.md` 改为 `layout: page` + 内嵌 `<style>` + 900px 容器：标题 36px、简介 17px 灰、主按钮 `#253b70`（hover `#48b8d0`）、三枚浅灰标签、hero-card 带 12px 圆角与阴影、底部一行说明；下方原内容（ProgressTracker/PathPicker/章节表/RSS）保留。
+- 封面脚本 `scripts/make-og.py` 重写：线框节点图标（去对勾）、细线数据流、微弱网格、细胶囊标签（8px 圆角）、域名最弱层级；输出 `banner.png` 1500×500 与 `og-image.png` 1200×630。
+- `config.mts` og:image 改 `/og-image.png`。
+- README：顶部图改 `banner.png`（宽 900），徽章改为深蓝主按钮 + 浅灰标签配色。
+- 深色模式：`.dark .ap-home ...` 用 VitePress 变量覆盖容器/标题/标签颜色。
+
+### 验证
+- check-all 8/8：197,591 汉字 / 19 页 / 死链 0。
+- 线上 `/` 200（37,727b）、`/banner.png` 200（51,658b）；浏览器实测 hero 图 1500×500 加载成功、h1 36px、按钮深蓝 8px 圆角、无横向溢出（1280 与 390 视口）。
+
 ## v4.85 · 2026-12-30
 
 **作者署名：-山里人**

@@ -5,8 +5,8 @@
   --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
     'Source Han Sans SC', sans-serif;
-  --ap-brand: #3451b2;
-  --ap-brand-soft: rgba(52, 81, 178, 0.08);
+  --ap-brand: #253b70;
+  --ap-brand-soft: rgba(37, 59, 112, 0.08);
   --ap-border: var(--vp-c-divider);
   --ap-radius: 12px;
 }
